@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro - Enterprise Finance</title>
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginFullscreenPage" class="auth-page-stage">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Login to FinTrack Pro</p>
+        
+        <form id="loginForm" onsubmit="handleLoginValidation(event)">
+            <div class="auth-group">
+                <label for="loginUser">Username</label>
+                <input type="text" id="loginUser" required autocomplete="username">
+            </div>
+            <div class="auth-group">
+                <label for="loginPass">Password</label>
+                <input type="password" id="loginPass" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-auth-submit">Login</button>
+        </form>
+        
+        <div class="auth-footer">
+            Don't have an account? <a href="#" onclick="showAuthPage('register')">Register here</a>
+        </div>
+    </div>
+</div>
+
+
+<div id="registerFullscreenPage" class="auth-page-stage" style="display: none;">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join FinTrack Pro</p>
+        
+        <form id="registerForm" onsubmit="handleRegisterSave(event)">
+            <div class="auth-group">
+                <label for="registerUser">Choose a Username</label>
+                <input type="text" id="registerUser" required autocomplete="new-username">
+            </div>
+            <div class="auth-group">
+                <label for="registerPass">Password</label>
+                <input type="password" id="registerPass" required autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn-auth-register">Register</button>
+        </form>
+        
+        <div class="auth-footer">
+            Already have an account? <a href="#" onclick="showAuthPage('login')">Login here</a>
+        </div>
+    </div>
+</div>
+
+ 
+    <div class="app-container">
+     
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>FinTrack Pro</h1>
+                    <span>Enterprise Finance</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" id="menuDash" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-table-columns"></i> Dashboard
+                </button>
+                <button class="menu-item" id="menuSettings" onclick="switchTab('settings')">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-add-tx" onclick="openModal()">
+                    <i class="fa-solid fa-plus"></i> Add Transaction
+                </button>
+            </div>
+        </aside>
+
+       
+        <div class="main-window">
+            
+           
+            <header class="top-header">
+                <div class="user-profile">
+                    <span id="headerUserName">lorish</span>
+                    <button class="btn-logout" onclick="toggleAuth()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </header>
+
+           
+            <main id="dashboardPage" class="content-view">
+                <div class="view-title">
+                    <h2>Financial Overview</h2>
+                    <p>Real-time tracking application</p>
+                </div>
+
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box icon-balance"><i class="fa-solid fa-building-columns"></i></div>
+                        <span class="stat-label">Current Balance</span>
+                        <span class="stat-value val-balance" id="cardBalanceText">$0.00</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box icon-income"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <span class="stat-label">Total Income</span>
+                        <span class="stat-value val-income" id="cardIncomeText">$0.00</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box icon-expense"><i class="fa-solid fa-arrow-down-9-1"></i></div>
+                        <span class="stat-label">Total Expense</span>
+                        <span class="stat-value val-expense" id="cardExpenseText">$0.00</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box icon-tx"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <span class="stat-label">Total Transactions</span>
+                        <span class="stat-value val-tx" id="cardCountText">0</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-split-row">
+                    <div class="chart-block card">
+                        <h3>Cash Flow Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="preferences-block card">
+                        <h3>Preferences</h3>
+                        <div class="pref-row">
+                            <label>Dark Mode</label>
+                            <label class="switch">
+                                <input type="checkbox" id="settingsDarkMode" onchange="toggleDarkMode()">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <button class="btn-reset-fresh" onclick="resetAllData()">
+                            <i class="fa-solid fa-trash-can"></i> Reset All Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-block card">
+                    <div class="table-header-action">
+                        <h3>All Transactions</h3>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" id="filterAll" onclick="setFilter('all')">All</button>
+                            <button class="filter-tab" id="filterIncome" onclick="setFilter('income')">Income</button>
+                            <button class="filter-tab" id="filterExpense" onclick="setFilter('expense')">Expenses</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th style="text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody">
+                               
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+           
+            <main id="settingsPage" class="content-view hidden">
+                <div class="view-title">
+                    <h2>Profile Configuration</h2>
+                    <p>Manage profile parameters</p>
+                </div>
+                <div class="settings-form-card card">
+                    <div class="form-group">
+                        <label for="settingsName">Profile User Name</label>
+                        <input type="text" id="settingsName" placeholder="lorish">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsCurrency">Preferred Currency Format</label>
+                        <select id="settingsCurrency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="JPY">JPY (¥)</option>
+                        </select>
+                    </div>
+                    <button class="btn-save-profile" onclick="saveSettings()">
+                        <i class="fa-solid fa-check"></i> Save Configurations
+                    </button>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+
+    <div id="transactionModal" class="modal-overlay hidden" onclick="handleOutsideClick(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Log New Transaction</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="transactionForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>Flow Type</label>
+                    <div class="type-selector">
+                        <label class="type-option income-label">
+                            <input type="radio" name="txType" value="income" checked>
+                            <span>Income</span>
+                        </label>
+                        <label class="type-option expense-label">
+                            <input type="radio" name="txType" value="expense">
+                            <span>Expense</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="txDescription">Description</label>
+                    <input type="text" id="txDescription" required placeholder="e.g. Server Deployment">
+                </div>
+                <div class="form-group">
+                    <label for="txAmount">Value</label>
+                    <input type="number" id="txAmount" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="txDate">Date</label>
+                    <input type="date" id="txDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="txCategory">Category</label>
+                    <select id="txCategory" required>
+                        <option value="Food & Dining">Food & Dining</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Recharge & Bills">Recharge & Bills</option>
+                        <option value="Petrol & Auto">Petrol & Auto</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+    <script src="script.js"></script>
+</body>
+</html>
